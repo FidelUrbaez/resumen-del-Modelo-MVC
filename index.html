@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrón MVC - Guía Sencilla</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Patrón MVC</h1>
+        <p class="subtitle">Modelo - Vista - Controlador: Una forma sencilla de organizar tu código</p>
+    </header>
+
+    <main>
+        <!-- Introducción Simple -->
+        <section class="section intro">
+            <h2>¿Qué es el Patrón MVC?</h2>
+            <div class="explanation">
+                <p class="big-text">MVC es como organizar una cocina:</p>
+                <ul class="simple-list">
+                    <li><strong>El Chef (Controlador)</strong> - Recibe los pedidos y coordina todo</li>
+                    <li><strong>La Receta (Modelo)</strong> - Contiene los ingredientes y las reglas</li>
+                    <li><strong>El Plato (Vista)</strong> - Es lo que ve el cliente al final</li>
+                </ul>
+                <p class="explanation-text">
+                    En programación, MVC separa tu aplicación en tres partes que trabajan juntas pero tienen responsabilidades diferentes. 
+                    Esto hace que tu código sea más fácil de entender, mantener y modificar.
+                </p>
+            </div>
+        </section>
+
+        <!-- Los 3 Componentes Explicados -->
+        <section class="section">
+            <h2>Los 3 Componentes del MVC</h2>
+            
+            <div class="mvc-simple">
+                <!-- MODELO -->
+                <div class="component-simple modelo">
+                    <h3>MODELO</h3>
+                    <div class="component-details">
+                        <h4>¿Qué es?</h4>
+                        <p>Es donde guardas y manejas todos tus datos. Como una base de datos inteligente.</p>
+                        
+                        <h4>¿Qué hace?</h4>
+                        <ul>
+                            <li>Guarda la información (usuarios, productos, etc.)</li>
+                            <li>Define las reglas de negocio (¿qué está permitido?)</li>
+                            <li>Valida los datos (¿es un email válido?)</li>
+                            <li>Se comunica con la base de datos</li>
+                        </ul>
+                        
+                        <h4>Ejemplo práctico:</h4>
+                        <div class="example-box">
+                            En una tienda online, el Modelo sabe:
+                            <br>• Qué productos hay
+                            <br>• Cuánto cuestan
+                            <br>• Si hay stock disponible
+                            <br>• Las reglas: "No se puede vender si no hay stock"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA -->
+                <div class="component-simple vista">
+                    <h3>VISTA</h3>
+                    <div class="component-details">
+                        <h4>¿Qué es?</h4>
+                        <p>Es todo lo que ve el usuario. La interfaz gráfica de tu aplicación.</p>
+                        
+                        <h4>¿Qué hace?</h4>
+                        <ul>
+                            <li>Muestra la información al usuario</li>
+                            <li>Presenta los datos de forma bonita</li>
+                            <li>Recoge lo que el usuario escribe o hace clic</li>
+                            <li>Solo se preocupa de cómo se ven las cosas</li>
+                        </ul>
+                        
+                        <h4>Ejemplo práctico:</h4>
+                        <div class="example-box">
+                            En una tienda online, la Vista muestra:
+                            <br>• La lista de productos con fotos
+                            <br>• El botón "Añadir al carrito"
+                            <br>• El formulario para pagar
+                            <br>• Los mensajes de error en rojo
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTROLADOR -->
+                <div class="component-simple controlador">
+                    <h3>CONTROLADOR</h3>
+                    <div class="component-details">
+                        <h4>¿Qué es?</h4>
+                        <p>Es el intermediario que conecta el Modelo con la Vista. El organizador.</p>
+                        
+                        <h4>¿Qué hace?</h4>
+                        <ul>
+                            <li>Recibe lo que hace el usuario</li>
+                            <li>Decide qué hacer con esa información</li>
+                            <li>Le dice al Modelo qué datos necesita</li>
+                            <li>Le dice a la Vista qué mostrar</li>
+                        </ul>
+                        
+                        <h4>Ejemplo práctico:</h4>
+                        <div class="example-box">
+                            En una tienda online, cuando haces clic en "Añadir al carrito":
+                            <br>• Controlador recibe tu clic
+                            <br>• Le pregunta al Modelo si hay stock
+                            <br>• Si hay stock, actualiza el carrito
+                            <br>• Le dice a la Vista que muestre "Producto añadido"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </section>
+
+        <!-- Flujo de trabajo -->
+        <section class="section">
+            <h2>¿Cómo trabajan juntos?</h2>
+            <div class="workflow">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Usuario actúa</h4>
+                    <p>Hace clic en un botón, llena un formulario, etc.</p>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Controlador recibe</h4>
+                    <p>Captura lo que hizo el usuario y decide qué hacer</p>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Modelo procesa</h4>
+                    <p>Busca datos, los valida, los guarda o actualiza</p>
+                </div>
+                
+                <div class="arrow-down">↓</div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Vista muestra</h4>
+                    <p>Presenta el resultado al usuario</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ejemplo Simple -->
+        <section class="section">
+            <h2>Ejemplo Simple: Lista de Tareas</h2>
+            <div class="simple-example">
+                <div class="example-app">
+                    <h3>Aplicación de Tareas</h3>
+                    <div class="task-input">
+                        <input type="text" id="taskInput" placeholder="Escribe una tarea...">
+                        <button onclick="addTask()">Agregar</button>
+                    </div>
+                    <div class="task-list" id="taskList">
+                        <!-- Las tareas aparecerán aquí -->
+                    </div>
+                </div>
+
+                <div class="example-explanation">
+                    <h4>En este ejemplo:</h4>
+                    
+                    <div class="explanation-part">
+                        <strong>MODELO:</strong>
+                        <p>Una lista en JavaScript que guarda las tareas y las reglas (no puede estar vacía)</p>
+                    </div>
+                    
+                    <div class="explanation-part">
+                        <strong>VISTA:</strong>
+                        <p>El input, el botón y la lista que ves arriba</p>
+                    </div>
+                    
+                    <div class="explanation-part">
+                        <strong>CONTROLADOR:</strong>
+                        <p>La función que se ejecuta cuando haces clic en "Agregar"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ventajas -->
+        <section class="section">
+            <h2>¿Por qué usar MVC?</h2>
+            <div class="benefits">
+                <div class="benefit">
+                    <h4>Código más ordenado</h4>
+                    <p>Cada cosa tiene su lugar. Es más fácil encontrar lo que buscas.</p>
+                </div>
+                
+                <div class="benefit">
+                    <h4>Fácil de cambiar</h4>
+                    <p>Puedes cambiar cómo se ve (Vista) sin tocar los datos (Modelo).</p>
+                </div>
+                
+                <div class="benefit">
+                    <h4>Trabajo en equipo</h4>
+                    <p>Una persona puede trabajar en la Vista mientras otra en el Modelo.</p>
+                </div>
+                
+                <div class="benefit">
+                    <h4>Reutilizable</h4>
+                    <p>Puedes usar el mismo Modelo para una web, una app móvil, etc.</p>
+                </div>
+                
+                <div class="benefit">
+                    <h4>Más fácil de probar</h4>
+                    <p>Puedes probar cada parte por separado.</p>
+                </div>
+                
+                <div class="benefit">
+                    <h4>Menos errores</h4>
+                    <p>Al estar separado, un error en una parte no rompe todo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tecnologías -->
+        <section class="section">
+            <h2>MVC en la práctica</h2>
+            <div class="tech-simple">
+                <div class="tech-example">
+                    <h4>Aplicaciones Web</h4>
+                    <ul>
+                        <li><strong>Laravel (PHP):</strong> Usa MVC para organizar sitios web</li>
+                        <li><strong>Django (Python):</strong> Perfect para blogs y e-commerce</li>
+                        <li><strong>Ruby on Rails:</strong> Muy popular para startups</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-example">
+                    <h4>Aplicaciones de Escritorio</h4>
+                    <ul>
+                        <li><strong>JavaFX:</strong> Para programas de escritorio en Java</li>
+                        <li><strong>WPF (.NET):</strong> Para aplicaciones de Windows</li>
+                        <li><strong>Cocoa (Mac):</strong> Para aplicaciones de Mac</li>
+                    </ul>
+                </div>
+                
+                <div class="tech-example">
+                    <h4>Aplicaciones Móviles</h4>
+                    <ul>
+                        <li><strong>iOS:</strong> UIKit usa una variante de MVC</li>
+                        <li><strong>Android:</strong> Activities y Fragments siguen MVC</li>
+                        <li><strong>Flutter:</strong> Widgets (Vista) y State (Modelo)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p> Una guía práctica para entender la arquitectura de software</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
